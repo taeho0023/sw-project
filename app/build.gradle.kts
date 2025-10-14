@@ -46,6 +46,8 @@ dependencies {
 
     // Glide 의존성 문법 수정 (라이브러리 버전을 toml에서 관리하므로 버전 명시 불필요)
     implementation("com.github.bumptech.glide:glide:4.12.0")
+    implementation(libs.navigation.fragment.ktx)
+    implementation(libs.navigation.ui.ktx)
     kapt("com.github.bumptech.glide:compiler:4.12.0")
 
     testImplementation(libs.junit)

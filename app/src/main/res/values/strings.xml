@@ -1,9 +1,12 @@
 <resources>
-    <string name="app_name">My Application</string>
+    <string name="app_name">술친구</string>
 
-    <!-- 아래 3줄을 추가해주세요 -->
-    <string name="nav_home">홈</string>
-    <string name="nav_favorites">찜</string>
-    <string name="nav_profile">프로필</string>
+    <string name="title_home">홈</string>
+    <string name="title_favorites">찜</string>
+    <string name="title_store">스토어</string>
+    <string name="title_profile">프로필</string>
 
+    <string name="header_title">🍻 술친구</string>
+    <string name="description_dislike">싫어요</string>
+    <string name="description_like">좋아요</string>
 </resources>
