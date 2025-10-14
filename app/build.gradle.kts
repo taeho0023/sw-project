@@ -1,3 +1,5 @@
+// build.gradle.kts (app)
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -44,11 +46,17 @@ dependencies {
     implementation(libs.material)
     implementation(libs.constraintlayout)
 
-    // Glide 의존성 문법 수정 (라이브러리 버전을 toml에서 관리하므로 버전 명시 불필요)
+    // Glide 의존성
     implementation("com.github.bumptech.glide:glide:4.12.0")
     implementation(libs.navigation.fragment.ktx)
     implementation(libs.navigation.ui.ktx)
     kapt("com.github.bumptech.glide:compiler:4.12.0")
+
+    // ✅ 네이버 API 통신을 위한 Retrofit 및 Gson 컨버터 추가
+    implementation("com.squareup.retrofit2:retrofit:2.9.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.9.0")
+    // (선택 사항: API 호출 디버깅을 위한 로깅 인터셉터)
+    implementation("com.squareup.okhttp3:logging-interceptor:4.11.0")
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)

@@ -87,6 +87,14 @@ public class MainActivity extends AppCompatActivity {
         BottomNavigationView bottomNavigationView = findViewById(R.id.bottom_navigation);
         bottomNavigationView.setOnItemSelectedListener(item -> {
             int itemId = item.getItemId();
+
+            // ✅ StoreActivity 실행 로직 추가
+            if (itemId == R.id.navigation_store) {
+                startActivity(new Intent(MainActivity.this, StoreActivity.class));
+                overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
+                return true;
+            }
+
             if (itemId == R.id.navigation_favorites) {
                 startActivity(new Intent(MainActivity.this, FavoritesActivity.class));
                 overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
@@ -96,7 +104,7 @@ public class MainActivity extends AppCompatActivity {
                 overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
                 return true;
             }
-            return itemId == R.id.navigation_home;
+            return itemId == R.id.navigation_home; // 홈 탭 클릭 시에는 현재 액티비티 유지
         });
     }
 
