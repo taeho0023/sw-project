@@ -1,5 +1,3 @@
-// build.gradle.kts (app)
-
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -57,6 +55,10 @@ dependencies {
     implementation("com.squareup.retrofit2:converter-gson:2.9.0")
     // (선택 사항: API 호출 디버깅을 위한 로깅 인터셉터)
     implementation("com.squareup.okhttp3:logging-interceptor:4.11.0")
+
+    // 🚨🚨🚨 Google Play Services Location 라이브러리 추가 🚨🚨🚨
+    // FusedLocationProviderClient, LocationServices 등을 사용하기 위해 필수입니다.
+    implementation("com.google.android.gms:play-services-location:21.0.1")
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)

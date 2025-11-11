@@ -73,18 +73,45 @@ public class StoreAdapter extends RecyclerView.Adapter<StoreAdapter.StoreViewHol
             }
         });
 
-        // 1. 길찾기 버튼 기능 (주소 기반 Google Maps)
+        // 🚨 1. 길찾기 버튼 기능 (네이버 지도로 변경)
         holder.directionsButton.setOnClickListener(v -> {
             try {
-                // 가게 주소를 URL 인코딩
-                String encodedAddress = java.net.URLEncoder.encode(store.getAddress(), "UTF-8");
-                // Google Maps URI 포맷 사용
-                String uri = "http://maps.google.com/maps?daddr=" + encodedAddress;
-                Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(uri));
-                context.startActivity(intent);
+                // 네이버 지도는 도로명 주소를 선호하지만, 일반 주소를 사용해도 작동함
+                String destination = store.getRoadAddress();
+                if (destination == null || destination.isEmpty()) {
+                    destination = store.getAddress();
+                }
+
+                if (destination == null || destination.isEmpty()) {
+                    Toast.makeText(context, "가게 주소 정보가 없어 길찾기가 불가능합니다.", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
+                // 주소를 URL 인코딩
+                String encodedDestination = java.net.URLEncoder.encode(destination, "UTF-8");
+
+                // 🚨 네이버 지도 앱 실행 URI 스키마
+                // start=현재위치(생략하면 네이버가 자동으로 현재 위치 파악)
+                // destination=도착지 주소, target=길찾기 유형(all, drive, walk, public)
+                String uriString = "naversearchapp://route?public=true&destination=" + encodedDestination + "&target=drive&appname=" + context.getPackageName();
+
+                Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(uriString));
+
+                // 네이버 지도 앱이 설치되어 있는지 확인
+                if (intent.resolveActivity(context.getPackageManager()) != null) {
+                    context.startActivity(intent);
+                } else {
+                    // 앱이 설치되어 있지 않다면 웹 브라우저로 네이버 지도 길찾기 페이지 연결
+                    String webUrl = "https://map.naver.com/v5/search/" + encodedDestination;
+                    Intent webIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(webUrl));
+                    context.startActivity(webIntent);
+                }
+
             } catch (java.io.UnsupportedEncodingException e) {
                 e.printStackTrace();
                 Toast.makeText(context, "길찾기 주소 처리 오류.", Toast.LENGTH_SHORT).show();
+            } catch (Exception e) {
+                Toast.makeText(context, "길찾기 앱 실행 중 오류가 발생했습니다.", Toast.LENGTH_SHORT).show();
             }
         });
 

@@ -6,14 +6,17 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
+    <!-- 🚨 1. Toolbar를 최상단에 배치하여 메뉴 버튼(새로고침)이 보이도록 함 -->
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/toolbar"
         android:layout_width="0dp"
         android:layout_height="?attr/actionBarSize"
-        android:background="@android:color/transparent"  app:layout_constraintTop_toTopOf="parent"
+        android:background="@android:color/transparent"
+        app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:contentInsetStart="0dp"  app:contentInsetEnd="0dp"/>
+        app:contentInsetStart="0dp"
+        app:contentInsetEnd="0dp"/>
 
     <LinearLayout
         android:id="@+id/top_header_layout"
@@ -21,7 +24,7 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:paddingTop="16dp"
-        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbar"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
@@ -36,13 +39,14 @@
             android:textStyle="bold"
             android:textColor="@color/design_default_color_primary_dark" />
 
+        <!-- 🚨 2. StoreActivity.java에서 참조할 ID: text_current_location -->
         <TextView
             android:id="@+id/text_current_location"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
             android:layout_marginTop="4dp"
-            tools:text="현재 위치: 강남구 역삼동"
+            tools:text="현재 위치: 확인 중..."
             android:textColor="@android:color/darker_gray" />
 
         <com.google.android.material.tabs.TabLayout
@@ -70,7 +74,8 @@
         android:paddingTop="8dp"
         android:paddingBottom="8dp"
         android:background="#F5F5F5"
-        app:layout_constraintTop_toBottomOf="@id/top_header_layout"  app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/top_header_layout"
+        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent">
 
         <LinearLayout
